@@ -1,9 +1,8 @@
 from aiogram import Router, F
 from aiogram.types import CallbackQuery
-
 from database.db_select_all_dresses import select_all_dresses
-from dir_show.menu_dress_show.keyboards_show_submenu import keyboard_show_submenu_func
-from dir_start.keyboard_start import keyboard_start_func
+from dir_show.dir_main_menu_show.keyboards_main_menu_show import keyboard_main_menu_show_func
+
 
 router = Router()
 
@@ -36,7 +35,6 @@ async def show_dress_func(callback: CallbackQuery):
         await callback.message.delete()
         await callback.message.answer_photo(photo=photo_id, caption=result.strip())
 
-    # await callback.message.answer('Выберите следующее действие:', reply_markup=keyboard_start_func())
-    await callback.message.answer('Выберите действие:', reply_markup=keyboard_show_submenu_func())
+    await callback.message.answer('Выберите действие:', reply_markup=keyboard_main_menu_show_func())
 
 # После вывода всх платьев, появятся кнопки вариантов показа платьев. Раньше появлялись стартовые кнопки.

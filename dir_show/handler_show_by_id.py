@@ -3,7 +3,7 @@ from aiogram.types import CallbackQuery, Message
 from aiogram.fsm.context import FSMContext
 from database.db_select_dress_by_id import select_dress_by_id
 
-from dir_show.menu_dress_show.keyboards_show_submenu import keyboard_show_submenu_func
+from dir_show.dir_main_menu_show.keyboards_main_menu_show import keyboard_main_menu_show_func
 from dir_states.state_for_show_by_id import DressIdState
 
 
@@ -39,7 +39,7 @@ async def process_by_id(message: Message, state: FSMContext):
 
     if not dress:
         await message.answer('Платье с таким номером не найдено.')
-        await message.answer('Выберите действие:', reply_markup=keyboard_show_submenu_func())
+        await message.answer('Выберите действие:', reply_markup=keyboard_main_menu_show_func())
         return
 
     photo_id, description, size, id = dress
@@ -52,4 +52,4 @@ async def process_by_id(message: Message, state: FSMContext):
 
     await state.clear()
 
-    await message.answer('Выберите действие:', reply_markup=keyboard_show_submenu_func())
+    await message.answer('Выберите действие:', reply_markup=keyboard_main_menu_show_func())

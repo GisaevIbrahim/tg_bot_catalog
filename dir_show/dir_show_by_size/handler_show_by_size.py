@@ -28,7 +28,7 @@ async def process_by_size(callback: CallbackQuery, state: FSMContext):
     size_code = callback.data
     dresses = select_dresses_by_sizes(size_code)
     if not dresses:
-        await callback.message.answer(f'Платья с такими размерами не найдены. Попробуйте другой размер', reply_markup=keyboard_show_by_size_func())
+        await callback.message.answer(f'Не найдено.\nВыберите действие:', reply_markup=keyboard_show_by_size_func())
         return
 
     for dress in dresses:
@@ -44,4 +44,4 @@ async def process_by_size(callback: CallbackQuery, state: FSMContext):
 
         await callback.message.answer_photo(photo=photo_id, caption=result.strip())
 
-    await callback.message.answer('Выберите следующее действие:', reply_markup=keyboard_show_by_size_func())
+    await callback.message.answer('Выберите действие:', reply_markup=keyboard_show_by_size_func())
