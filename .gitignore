@@ -1,0 +1,8 @@
+# Ignore the config.py file
+config.py
+
+# Ignore the .venv directory (virtual environment)
+.venv/
+
+# Ignore the backup directory
+backup/
