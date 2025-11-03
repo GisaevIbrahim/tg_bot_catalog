@@ -6,3 +6,7 @@ config.py
 
 # Ignore the backup directory
 backup/
+
+.idea/
+
+__pycache__/
